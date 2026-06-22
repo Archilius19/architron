@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#06060a" />
+    <title>ARCHITRON — AI Content Studio</title>
+    <meta name="description" content="ARCHITRON — the AI content studio for creators. Design posts, reels, carousels and edit video, all in your browser." />
+  </head>
+  <body style="margin:0;padding:0;background:#06060a;">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
