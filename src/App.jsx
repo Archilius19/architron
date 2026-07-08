@@ -415,7 +415,41 @@ export default function ARCHITRON() {
     }
     setAiLoading(false);
   };
-  const handleImage=(e)=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=(ev)=>{setBgImage(ev.target.result);setOverlayDark(0.3);setOverlayStyle(OVERLAYS_STYLE[1]);setImgScale(1);setImgPos({x:50,y:50});setImgShape("full");};r.readAsDataURL(f);};
+  const handleImage = (e) => {
+  const f = e.target.files?.[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      const MAX_DIM = 1920; // максимальная сторона в пикселях
+      let { width, height } = img;
+      if (width > MAX_DIM || height > MAX_DIM) {
+        if (width > height) {
+          height = Math.round((height * MAX_DIM) / width);
+          width = MAX_DIM;
+        } else {
+          width = Math.round((width * MAX_DIM) / height);
+          height = MAX_DIM;
+        }
+      }
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, width, height);
+      const compressed = canvas.toDataURL("image/jpeg", 0.85);
+      setBgImage(compressed);
+      setOverlayDark(0.3);
+      setOverlayStyle(OVERLAYS_STYLE[1]);
+      setImgScale(1);
+      setImgPos({ x: 50, y: 50 });
+      setImgShape("full");
+    };
+    img.src = ev.target.result;
+  };
+  r.readAsDataURL(f);
+};
 
   const canvasBg=format.id==="carousel"?slides[activeSlide].grad:gradient.value;
   const displayTxt=format.id==="carousel"?slides[activeSlide].text:mainText;
